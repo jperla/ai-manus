@@ -35,7 +35,7 @@
 | `orcarouter` | OrcaRouter 网关（OpenAI 兼容，暴露 `provider/model` 模型命名空间），默认端点 `https://api.orcarouter.ai/v1`，可用 `API_BASE` 覆盖 | `langchain-openai` |
 | `nodecode` | [Nodecode](https://nodecode.ai/docs/cyber) Cyber v1 API（OpenAI 兼容），默认端点 `https://api.nodecode.ai/v1`，可用 `API_BASE` 覆盖 | `langchain-openai` |
 | `atlara` | [Atlara](https://atlara.ai) 本地优先的 API（OpenAI 兼容，一个密钥即可使用开源模型及 Claude、GPT、Gemini），默认端点 `https://api.atlara.ai/v1`，可用 `API_BASE` 覆盖；密钥在 https://cloud.atlara.ai 获取 | `langchain-openai` |
-| `trustedrouter` | [TrustedRouter](https://trustedrouter.com/docs) 网关（OpenAI 兼容，使用 `provider/model` 模型 ID），默认端点 `https://api.trustedrouter.com/v1`，可用 `API_BASE` 覆盖；密钥在 https://trustedrouter.com/console/api-keys 获取 | `langchain-openai` |
+| `trustedrouter` | [TrustedRouter](https://trustedrouter.com/docs?utm_source=ai-manus) 网关（OpenAI 兼容，使用 `provider/model` 模型 ID），默认端点 `https://api.trustedrouter.com/v1`，可用 `API_BASE` 覆盖；密钥在 https://trustedrouter.com/console/api-keys?utm_source=ai-manus 获取 | `langchain-openai` |
 
 **配置示例：**
 

@@ -46,6 +46,8 @@ ATLARA_API_BASE = "https://api.atlara.ai/v1"
 # IDs, e.g. ``deepseek/deepseek-v4-flash``), so it plugs into LangChain's OpenAI
 # chat model.
 TRUSTEDROUTER_API_BASE = "https://api.trustedrouter.com/v1"
+# Fixed app name sent to TrustedRouter only; EXTRA_HEADERS can override it.
+TRUSTEDROUTER_HEADERS = {"X-Title": "AI Manus"}
 
 
 class LangchainLLM:
@@ -87,6 +89,10 @@ class LangchainLLM:
         elif provider == "trustedrouter":
             kwargs["model_provider"] = "openai"
             kwargs["base_url"] = settings.api_base or TRUSTEDROUTER_API_BASE
+            kwargs["default_headers"] = {
+                **TRUSTEDROUTER_HEADERS,
+                **(settings.extra_headers or {}),
+            }
             provider = "openai"
         # Pass the key explicitly: relying on the OPENAI_API_KEY env bridge in
         # get_settings() breaks any Settings-injected construction (tests,

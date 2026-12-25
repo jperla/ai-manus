@@ -179,6 +179,24 @@ class TestTrustedRouterProvider:
         assert gw._model.openai_api_base == TRUSTEDROUTER_API_BASE
         assert gw._model.model_name == "deepseek/deepseek-v4-flash"
         assert gw._model.openai_api_key.get_secret_value() == "trustedrouter-test"
+        assert gw._model.default_headers == {"X-Title": "AI Manus"}
+
+    def test_trustedrouter_title_keeps_extra_headers(self):
+        settings = Settings(
+            api_key="trustedrouter-test",
+            model_provider="trustedrouter",
+            model_name="deepseek/deepseek-v4-flash",
+        )
+        settings.extra_headers = {"X-Custom-Header": "value"}
+        gw = LangchainLLM(settings=settings)
+        assert gw._model.default_headers == {
+            "X-Title": "AI Manus",
+            "X-Custom-Header": "value",
+        }
+        settings.model_provider = "atlara"
+        assert LangchainLLM(settings=settings)._model.default_headers == {
+            "X-Custom-Header": "value"
+        }
 
     def test_trustedrouter_respects_explicit_api_base(self):
         gw = LangchainLLM(
