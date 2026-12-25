@@ -12,6 +12,7 @@ from app.infrastructure.external.llm.langchain_llm import (
     ATLARA_API_BASE,
     NODECODE_API_BASE,
     ORCAROUTER_API_BASE,
+    TRUSTEDROUTER_API_BASE,
     LangchainLLM,
 )
 
@@ -158,6 +159,33 @@ class TestAtlaraProvider:
                 api_key="atlara-test",
                 model_provider="atlara",
                 model_name="DeepSeek-V4.1-Flash",
+                api_base="https://proxy.example.com/v1",
+            )
+        )
+        assert gw._model.openai_api_base == "https://proxy.example.com/v1"
+
+
+class TestTrustedRouterProvider:
+    """TrustedRouter is wired as a named provider backed by ChatOpenAI."""
+
+    def test_trustedrouter_defaults_to_trustedrouter_base_url(self):
+        gw = LangchainLLM(
+            settings=Settings(
+                api_key="trustedrouter-test",
+                model_provider="trustedrouter",
+                model_name="deepseek/deepseek-v4-flash",
+            )
+        )
+        assert gw._model.openai_api_base == TRUSTEDROUTER_API_BASE
+        assert gw._model.model_name == "deepseek/deepseek-v4-flash"
+        assert gw._model.openai_api_key.get_secret_value() == "trustedrouter-test"
+
+    def test_trustedrouter_respects_explicit_api_base(self):
+        gw = LangchainLLM(
+            settings=Settings(
+                api_key="trustedrouter-test",
+                model_provider="trustedrouter",
+                model_name="deepseek/deepseek-v4-flash",
                 api_base="https://proxy.example.com/v1",
             )
         )
